@@ -1,0 +1,18 @@
+
+{
+  "name": "Global Intel Risk Map",
+  "short_name": "GlobalIntel",
+  "description": "Tactical Geopolitical Intelligence Dashboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#010409",
+  "theme_color": "#010409",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2560/2560012.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

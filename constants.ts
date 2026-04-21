@@ -54,6 +54,36 @@ export const MOCK_BASES: MilitaryBase[] = [
   { id: 'ascension', name: 'Ascension Island Base', type: BaseType.AIRBASE, coordinates: [-14.4147, -7.9333] }
 ];
 
+export const COUNTRY_NAMES: Record<string, string> = {
+  "USA": "United States",
+  "CAN": "Canada",
+  "RUS": "Russia",
+  "CHN": "China",
+  "UKR": "Ukraine",
+  "AFG": "Afghanistan",
+  "IRN": "Iran",
+  "SAU": "Saudi Arabia",
+  "BRA": "Brazil",
+  "IND": "India",
+  "DEU": "Germany",
+  "FRA": "France",
+  "GBR": "United Kingdom",
+  "AUS": "Australia",
+  "JPN": "Japan",
+  "ISR": "Israel",
+  "MEX": "Mexico",
+  "NGA": "Nigeria",
+  "EGY": "Egypt",
+  "PRK": "North Korea",
+  "VEN": "Venezuela",
+  "ITA": "Italy",
+  "ESP": "Spain",
+  "KOR": "South Korea",
+  "TUR": "Turkey",
+  "POL": "Poland",
+  "ZAF": "South Africa"
+};
+
 export const MOCK_RISK_DATA: Record<string, { score: number; level: RiskLevel }> = {
   "USA": { score: 12, level: RiskLevel.LOW },
   "CAN": { score: 8, level: RiskLevel.LOW },
@@ -75,5 +105,11 @@ export const MOCK_RISK_DATA: Record<string, { score: number; level: RiskLevel }>
   "NGA": { score: 72, level: RiskLevel.HIGH },
   "EGY": { score: 64, level: RiskLevel.HIGH },
   "PRK": { score: 94, level: RiskLevel.CRITICAL },
-  "VEN": { score: 84, level: RiskLevel.HIGH }
+  "VEN": { score: 84, level: RiskLevel.HIGH },
+  "ITA": { score: 15, level: RiskLevel.LOW },
+  "ESP": { score: 18, level: RiskLevel.LOW },
+  "KOR": { score: 25, level: RiskLevel.LOW },
+  "TUR": { score: 62, level: RiskLevel.HIGH },
+  "POL": { score: 32, level: RiskLevel.MEDIUM },
+  "ZAF": { score: 45, level: RiskLevel.MEDIUM }
 };

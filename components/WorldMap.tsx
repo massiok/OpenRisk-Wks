@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { Globe, Target } from 'lucide-react';
-import { RiskLevel, LayerVisibility } from '../types';
+import { RiskLevel, LayerVisibility, ViewCommand } from '../types';
 import { RISK_COLORS, MOCK_BASES } from '../constants';
 
 interface WorldMapProps {
@@ -10,7 +10,7 @@ interface WorldMapProps {
   selectedCountryId: string | null;
   riskData: Record<string, { score: number; level: RiskLevel }>;
   visibleLayers: LayerVisibility;
-  viewCommand: { lat: number, lng: number } | null;
+  viewCommand: ViewCommand;
 }
 
 const WorldMap: React.FC<WorldMapProps> = ({ 
@@ -141,22 +141,40 @@ const WorldMap: React.FC<WorldMapProps> = ({
 
   }, [geoData]);
 
-  // Handle View Command (Geolocation Zoom)
+  // Handle View Command (Geolocation & Search Zoom)
   useEffect(() => {
-    if (!viewCommand || !svgRef.current || !zoomRef.current) return;
+    if (!viewCommand || !svgRef.current || !zoomRef.current || !geoData) return;
     
     const width = 800;
     const height = 600;
-    const projection = d3.geoMercator().scale(130).translate([width / 2, height / 1.5]);
-    const [x, y] = projection([viewCommand.lng, viewCommand.lat]) || [width / 2, height / 2];
-    
-    d3.select(svgRef.current).transition().duration(1000).call(
-      zoomRef.current.transform,
-      d3.zoomIdentity.translate(width / 2, height / 2)
-        .scale(6) 
-        .translate(-x, -y)
-    );
-  }, [viewCommand]);
+    const svg = d3.select(svgRef.current);
+
+    if (viewCommand.type === 'location') {
+      const projection = d3.geoMercator().scale(130).translate([width / 2, height / 1.5]);
+      const [x, y] = projection([viewCommand.lng, viewCommand.lat]) || [width / 2, height / 2];
+      
+      svg.transition().duration(1000).call(
+        zoomRef.current.transform,
+        d3.zoomIdentity.translate(width / 2, height / 2)
+          .scale(6) 
+          .translate(-x, -y)
+      );
+    } else if (viewCommand.type === 'country') {
+      const feature = geoData.features.find((f: any) => f.id === viewCommand.countryId);
+      if (feature) {
+        const projection = d3.geoMercator().scale(130).translate([width / 2, height / 1.5]);
+        const path = d3.geoPath().projection(projection);
+        const [[x0, y0], [x1, y1]] = path.bounds(feature);
+        
+        svg.transition().duration(1000).call(
+          zoomRef.current.transform,
+          d3.zoomIdentity.translate(width / 2, height / 2)
+            .scale(Math.min(8, 0.9 / Math.max((x1 - x0) / width, (y1 - y0) / height)))
+            .translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
+        );
+      }
+    }
+  }, [viewCommand, geoData]);
 
   useEffect(() => {
     if (!svgRef.current) return;

@@ -29,6 +29,11 @@ export interface IntelligenceResponse {
   keyThreats: string[];
 }
 
+export type ViewCommand = 
+  | { type: 'location'; lat: number; lng: number }
+  | { type: 'country'; countryId: string }
+  | null;
+
 export interface LayerVisibility {
   risk: boolean;
   bases: boolean;

@@ -4,8 +4,8 @@ import { Search, Shield, Radio, Layers, Menu, Wifi, Eye, EyeOff, Globe, Crosshai
 import WorldMap from './components/WorldMap';
 import IntelligencePanel from './components/IntelligencePanel';
 import { getCountryBriefing } from './services/geminiService';
-import { IntelligenceResponse, RiskLevel, LayerVisibility } from './types';
-import { MOCK_RISK_DATA, RISK_COLORS } from './constants';
+import { IntelligenceResponse, RiskLevel, LayerVisibility, ViewCommand } from './types';
+import { MOCK_RISK_DATA, RISK_COLORS, COUNTRY_NAMES } from './constants';
 
 const App: React.FC = () => {
   const [selectedCountry, setSelectedCountry] = useState<{ id: string; name: string } | null>(null);
@@ -15,7 +15,7 @@ const App: React.FC = () => {
   const [showLayerPanel, setShowLayerPanel] = useState(false);
   const [showMatrix, setShowMatrix] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [viewCommand, setViewCommand] = useState<{ lat: number, lng: number } | null>(null);
+  const [viewCommand, setViewCommand] = useState<ViewCommand>(null);
   
   const [layers, setLayers] = useState<LayerVisibility>({
     risk: true,
@@ -57,6 +57,7 @@ const App: React.FC = () => {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           setViewCommand({
+            type: 'location',
             lat: position.coords.latitude,
             lng: position.coords.longitude
           });
@@ -79,6 +80,11 @@ const App: React.FC = () => {
     setIsSidebarOpen(true);
     setLoading(true);
     setSearchQuery(""); 
+
+    // Trigger pan and zoom to country
+    setViewCommand({ type: 'country', countryId: id });
+    setTimeout(() => setViewCommand(null), 500);
+
     try {
       const data = await getCountryBriefing(name);
       setBriefing(data);
@@ -146,15 +152,33 @@ const App: React.FC = () => {
               />
               {searchQuery.length > 1 && (
                 <div className="absolute top-full left-0 mt-2 w-full bg-slate-900 border border-slate-800 rounded-md shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-1">
-                   {Object.keys(riskData).filter(c => c.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 5).map(id => (
-                     <button 
-                       key={id}
-                       onClick={() => handleCountrySelect(id, id)}
-                       className="w-full text-left px-4 py-2 hover:bg-slate-800 text-[10px] mono font-bold border-b border-slate-800/50 last:border-0"
-                     >
-                       <span className="text-blue-400 mr-2">/</span> {id}
-                     </button>
-                   ))}
+                   {Object.entries(COUNTRY_NAMES)
+                     .filter(([id, name]) => 
+                       id.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                       name.toLowerCase().includes(searchQuery.toLowerCase())
+                     )
+                     .slice(0, 8)
+                     .map(([id, name]) => (
+                       <button 
+                         key={id}
+                         onClick={() => handleCountrySelect(id, name)}
+                         className="w-full text-left px-4 py-2 hover:bg-slate-800 text-[10px] mono font-bold border-b border-slate-800/50 last:border-0 flex justify-between items-center group"
+                       >
+                         <div>
+                          <span className="text-blue-400 mr-2 group-hover:text-blue-300 transition-colors">/</span> 
+                          <span className="text-slate-200">{name}</span>
+                         </div>
+                         <span className="text-[8px] text-slate-500 uppercase tracking-tighter">{id}</span>
+                       </button>
+                     ))}
+                   {Object.entries(COUNTRY_NAMES).filter(([id, name]) => 
+                       id.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                       name.toLowerCase().includes(searchQuery.toLowerCase())
+                   ).length === 0 && (
+                     <div className="px-4 py-3 text-[9px] mono text-slate-500 uppercase italic">
+                       No results found
+                     </div>
+                   )}
                 </div>
               )}
             </div>

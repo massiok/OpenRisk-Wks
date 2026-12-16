@@ -1,20 +1,54 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# OpenRisk - Wks
 
-# Run and deploy your AI Studio app
+An interactive geopolitical intelligence dashboard featuring a color-coded D3 global risk map, tactical facility markers, and AI-powered regional briefings.
 
-This contains everything you need to run your app locally.
+- **Version**: `26.4.22`
+- **License**: `AGPL-3.0-or-later` (see `LICENSE` and `NOTICE.md`)
 
-View your app in AI Studio: https://ai.studio/apps/afad3f9c-95bd-4378-9856-c8d31c3740d7
+## Distribution & AGPL-3.0 Compliance
 
-## Run Locally
+OpenRisk - Wks is distributed under the **GNU Affero General Public License v3.0 or later**.
+If you host a modified version over a computer network (including Netlify, Streamlit, FastAPI, or MCP endpoints), Section 13 requires offering remote users access to the complete Corresponding Source under the same license.
 
-**Prerequisites:**  Node.js
+## Deployment Methods
 
+### 1. Local Development (Vite + Gemini SDK)
+```bash
+npm install
+cp .env.example .env.local
+# Set GEMINI_API_KEY in .env.local
+npm run dev
+```
+Open `http://localhost:3000`.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 2. Netlify ("Nefly") Static SPA
+The repository includes `netlify.toml` preconfigured with:
+- Build command: `npm run build`
+- Publish directory: `dist`
+- SPA fallback redirect (`/* -> /index.html 200`)
+- Security and `X-License: AGPL-3.0-or-later` headers
+
+Deploy via Netlify CLI or Git integration and configure `GEMINI_API_KEY` in Netlify Site Settings → Environment Variables.
+
+### 3. FastAPI Multi-Provider Bridge (Ollama, Groq, OpenRouter)
+Use `deploy/fastapi_server.py` when routing briefings through local or alternative cloud LLMs without exposing provider keys to the browser:
+```bash
+pip install -r deploy/requirements.txt
+cp .env.example .env
+uvicorn deploy.fastapi_server:app --host 0.0.0.0 --port 8000
+```
+Set `OPENRISK_AI_PROVIDER` to `ollama`, `groq`, or `openrouter` in `.env`.
+
+### 4. Streamlit Wrapper ("stremlite")
+Run the Streamlit companion app (`deploy/streamlit_app.py`) to embed the map alongside a Python provider panel for Ollama, Groq, OpenRouter, and FastAPI:
+```bash
+pip install -r deploy/requirements.txt
+streamlit run deploy/streamlit_app.py
+```
+
+### 5. Model Context Protocol (MCP) + Ollama
+Expose the risk matrix and strategic base coordinates as MCP tools (`deploy/mcp_server.py`):
+```bash
+python deploy/mcp_server.py
+```
+Available MCP tools: `list_risk_territories`, `get_territory_risk`, `list_strategic_bases`.

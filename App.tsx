@@ -1,8 +1,9 @@
 
 import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
-import { Search, Shield, Radio, Layers, Menu, Wifi, Eye, EyeOff, Globe, Crosshair, AlertTriangle, Zap, Target, Info, Navigation } from 'lucide-react';
+import { Search, Shield, Radio, Layers, Menu, Wifi, Eye, EyeOff, Globe, Crosshair, AlertTriangle, Zap, Target, Info, Navigation, Scale, FileCode2, Server } from 'lucide-react';
 import WorldMap from './components/WorldMap';
 import IntelligencePanel from './components/IntelligencePanel';
+import DistributionDocs, { DocsTab } from './components/DistributionDocs';
 import { getCountryBriefing } from './services/geminiService';
 import { IntelligenceResponse, RiskLevel, LayerVisibility, ViewCommand } from './types';
 import { MOCK_RISK_DATA, RISK_COLORS, COUNTRY_NAMES } from './constants';
@@ -16,6 +17,7 @@ const App: React.FC = () => {
   const [showMatrix, setShowMatrix] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [viewCommand, setViewCommand] = useState<ViewCommand>(null);
+  const [activeView, setActiveView] = useState<'map' | DocsTab>('map');
   
   const [layers, setLayers] = useState<LayerVisibility>({
     risk: true,
@@ -125,15 +127,19 @@ const App: React.FC = () => {
       <main className="flex-1 flex flex-col relative min-w-0">
         <header className="h-14 sm:h-16 border-b border-slate-800 bg-slate-900/60 backdrop-blur-2xl flex items-center justify-between px-4 sm:px-6 z-20">
           <div className="flex items-center gap-3 sm:gap-6">
-            <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              onClick={() => setActiveView('map')}
+              className="flex items-center gap-2 sm:gap-3 text-left group whitespace-nowrap shrink-0"
+              title="OpenRisk - Wks Map"
+            >
               <div className="p-1.5 sm:p-2 bg-blue-600/10 rounded border border-blue-500/30 text-blue-400">
                 <Crosshair size={16} className="sm:w-5 sm:h-5" />
               </div>
               <div className="hidden xs:block">
-                <h1 className="text-[10px] sm:text-xs font-black tracking-[0.3em] sm:tracking-[0.4em] uppercase text-white leading-none">Global Intel</h1>
-                <p className="text-[7px] sm:text-[9px] mono text-blue-500/60 mt-0.5 sm:mt-1 uppercase font-bold tracking-widest">Active</p>
+                <h1 className="text-[10px] sm:text-xs font-black tracking-[0.25em] sm:tracking-[0.35em] uppercase text-white leading-none group-hover:text-blue-400 transition-colors">OpenRisk - Wks</h1>
+                <p className="text-[7px] sm:text-[9px] mono text-blue-500/70 mt-0.5 sm:mt-1 uppercase font-bold tracking-widest">AGPL-3.0</p>
               </div>
-            </div>
+            </button>
 
             <div className="relative group flex items-center">
               <button 
@@ -184,8 +190,51 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-4">
-            <div className="hidden lg:flex items-center gap-4 px-4 py-1.5 rounded bg-slate-950 border border-slate-800/50">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <nav className="hidden md:flex items-center gap-1 mr-1">
+              {(
+                [
+                  { id: 'licenses', label: 'Licenze', icon: Scale },
+                  { id: 'libraries', label: 'Librerie', icon: FileCode2 },
+                  { id: 'deploy', label: 'Deploy', icon: Server },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setActiveView((prev) => (prev === item.id ? 'map' : item.id));
+                    setShowMatrix(false);
+                    setShowLayerPanel(false);
+                  }}
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded text-[10px] font-semibold tracking-wide transition-colors whitespace-nowrap shrink-0 ${
+                    activeView === item.id
+                      ? 'bg-blue-500/20 text-blue-400 border border-blue-500/40'
+                      : 'text-slate-400 hover:text-white hover:bg-slate-800/70 border border-transparent'
+                  }`}
+                >
+                  <item.icon size={12} />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </nav>
+
+            <button
+              onClick={() => {
+                setActiveView((prev) => (prev === 'map' ? 'licenses' : 'map'));
+                setShowMatrix(false);
+                setShowLayerPanel(false);
+              }}
+              className={`md:hidden p-2 rounded border transition-colors ${
+                activeView !== 'map'
+                  ? 'bg-blue-500/20 text-blue-400 border-blue-500/50'
+                  : 'hover:bg-slate-800 text-slate-400 border-slate-800'
+              }`}
+              title="Licenze, Librerie e Deploy"
+            >
+              <Info size={16} />
+            </button>
+
+            <div className="hidden xl:flex items-center gap-4 px-4 py-1.5 rounded bg-slate-950 border border-slate-800/50">
                <div className="flex items-center gap-2">
                  <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                  <span className="text-[9px] mono text-slate-400 uppercase font-bold tracking-widest">Critical: {criticalCountries.length}</span>
@@ -295,33 +344,47 @@ const App: React.FC = () => {
           </div>
         </header>
 
-        <div className="flex-1 relative bg-slate-950">
-          <WorldMap 
-            onCountrySelect={handleCountrySelect} 
-            selectedCountryId={selectedCountry?.id || null} 
-            riskData={riskData}
-            visibleLayers={layers}
-            viewCommand={viewCommand}
-          />
-          
-          <div className="absolute bottom-0 left-0 w-full h-7 sm:h-8 bg-slate-900/80 backdrop-blur-md border-t border-slate-800 z-10 flex items-center overflow-hidden pointer-events-none xs:flex hidden">
-             <div className="bg-red-600 px-2 sm:px-3 h-full flex items-center gap-1.5 sm:gap-2">
-                <AlertTriangle size={10} className="text-white sm:w-3 sm:h-3" />
-                <span className="text-[8px] sm:text-[9px] font-black text-white uppercase tracking-widest whitespace-nowrap">ALERTS</span>
-             </div>
-             <div className="flex-1 px-4 overflow-hidden relative">
-                <div className="flex gap-12 animate-ticker whitespace-nowrap">
-                   {criticalCountries.map(id => (
-                     <div key={id} className="flex items-center gap-2 sm:gap-3">
-                        <span className="text-red-500 font-bold text-[9px] sm:text-[10px] mono">CRITICAL: {id}</span>
-                        <div className="w-1 h-1 rounded-full bg-slate-700" />
-                        <span className="text-slate-400 text-[8px] sm:text-[9px] mono uppercase">Stabilization effort required</span>
-                     </div>
-                   ))}
-                </div>
-             </div>
+        {activeView === 'map' ? (
+          <div className="flex-1 relative bg-slate-950">
+            <WorldMap 
+              onCountrySelect={handleCountrySelect} 
+              selectedCountryId={selectedCountry?.id || null} 
+              riskData={riskData}
+              visibleLayers={layers}
+              viewCommand={viewCommand}
+            />
+            
+            <div className="absolute bottom-0 left-0 w-full h-7 sm:h-8 bg-slate-900/80 backdrop-blur-md border-t border-slate-800 z-10 flex items-center overflow-hidden xs:flex hidden">
+               <div className="bg-red-600 px-2 sm:px-3 h-full flex items-center gap-1.5 sm:gap-2 pointer-events-none">
+                  <AlertTriangle size={10} className="text-white sm:w-3 sm:h-3" />
+                  <span className="text-[8px] sm:text-[9px] font-black text-white uppercase tracking-widest whitespace-nowrap">ALERTS</span>
+               </div>
+               <div className="flex-1 px-4 overflow-hidden relative pointer-events-none">
+                  <div className="flex gap-12 animate-ticker whitespace-nowrap">
+                     {criticalCountries.map(id => (
+                       <div key={id} className="flex items-center gap-2 sm:gap-3">
+                          <span className="text-red-500 font-bold text-[9px] sm:text-[10px] mono">CRITICAL: {id}</span>
+                          <div className="w-1 h-1 rounded-full bg-slate-700" />
+                          <span className="text-slate-400 text-[8px] sm:text-[9px] mono uppercase">Stabilization effort required</span>
+                       </div>
+                     ))}
+                  </div>
+               </div>
+               <button
+                 onClick={() => setActiveView('licenses')}
+                 className="px-3 h-full border-l border-slate-800 text-[9px] mono text-slate-400 hover:text-blue-400 transition-colors whitespace-nowrap shrink-0"
+               >
+                 AGPL-3.0 · Docs
+               </button>
+            </div>
           </div>
-        </div>
+        ) : (
+          <DistributionDocs
+            activeTab={activeView}
+            onTabChange={(tab) => setActiveView(tab)}
+            onBackToMap={() => setActiveView('map')}
+          />
+        )}
       </main>
 
       <aside className={`fixed inset-y-0 right-0 z-40 w-full xs:w-[380px] md:w-[480px] lg:w-[450px] xl:w-[550px] transition-transform duration-500 ease-in-out border-l border-slate-800 ${isSidebarOpen ? 'translate-x-0' : 'translate-x-full shadow-none'}`}>

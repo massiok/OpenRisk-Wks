@@ -1,12 +1,14 @@
 {
-  "name": "global-risk-map-26.3",
-  "private": true,
-  "version": "0.0.0",
+  "name": "openrisk-wks",
+  "private": false,
+  "version": "26.4.22",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^19.2.4",

@@ -1,0 +1,10 @@
+# OpenRisk - Wks — Python Deployment Stack
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+httpx>=0.28.0
+pydantic>=2.9.0
+python-dotenv>=1.0.1
+streamlit>=1.40.0
+mcp>=1.2.0

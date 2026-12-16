@@ -6,6 +6,19 @@ import { IntelligenceResponse } from "../types";
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const getCountryBriefing = async (countryName: string): Promise<IntelligenceResponse> => {
+  const proxyBase = import.meta.env.VITE_BRIEFING_PROXY_URL?.trim();
+  if (proxyBase) {
+    const res = await fetch(`${proxyBase.replace(/\/$/, '')}/api/briefing`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ country_name: countryName }),
+    });
+    if (!res.ok) {
+      throw new Error(`Briefing proxy error (${res.status})`);
+    }
+    return (await res.json()) as IntelligenceResponse;
+  }
+
   const prompt = `Provide a high-level geopolitical intelligence briefing for ${countryName}. 
   Evaluate the current risk landscape based on political stability, conflict potential, and economic outlook. 
   Be professional and factual.`;

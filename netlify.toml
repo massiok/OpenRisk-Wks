@@ -1,0 +1,22 @@
+# OpenRisk - Wks — Netlify Deployment Configuration
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-License = "AGPL-3.0-or-later"

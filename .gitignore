@@ -7,10 +7,29 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & Build Outputs
 node_modules
 dist
 dist-ssr
+
+# Environment & Secrets
+.env
+.env.*
 *.local
+!.env.example
+*.pem
+*.key
+
+# Python / FastAPI / Streamlit
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Internal workspace migration history
+migrated_prompt_history/
 
 # Editor directories and files
 .vscode/*

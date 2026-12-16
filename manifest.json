@@ -1,17 +1,16 @@
-
 {
-  "name": "Global Intel Risk Map",
-  "short_name": "GlobalIntel",
-  "description": "Tactical Geopolitical Intelligence Dashboard",
+  "name": "OpenRisk - Wks",
+  "short_name": "OpenRisk",
+  "description": "An interactive geopolitical intelligence dashboard featuring a color-coded global risk map and AI-powered regional briefings.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#010409",
   "theme_color": "#010409",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2560/2560012.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

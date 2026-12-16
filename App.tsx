@@ -1,6 +1,6 @@
 
-import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
-import { Search, Shield, Radio, Layers, Menu, Wifi, Eye, EyeOff, Globe, Crosshair, AlertTriangle, Zap, Target, Info, Navigation, Scale, FileCode2, Server } from 'lucide-react';
+import React, { useState, useCallback, useEffect, useMemo } from 'react';
+import { Shield, Radio, Layers, Menu, Wifi, Eye, EyeOff, Globe, Crosshair, AlertTriangle, Zap, Target, Info, Navigation, Scale, FileCode2, Server } from 'lucide-react';
 import WorldMap from './components/WorldMap';
 import IntelligencePanel from './components/IntelligencePanel';
 import DistributionDocs, { DocsTab } from './components/DistributionDocs';

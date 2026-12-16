@@ -1,7 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import { Globe, Target } from 'lucide-react';
 import { RiskLevel, LayerVisibility, ViewCommand } from '../types';
 import { RISK_COLORS, MOCK_BASES } from '../constants';
 
@@ -29,8 +28,12 @@ const WorldMap: React.FC<WorldMapProps> = ({
 
   useEffect(() => {
     fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson')
-      .then(res => res.json())
-      .then(data => setGeoData(data));
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to fetch map geometry (${res.status})`);
+        return res.json();
+      })
+      .then((data) => setGeoData(data))
+      .catch((err) => console.error('Map dataset load failed:', err));
   }, []);
 
   useEffect(() => {

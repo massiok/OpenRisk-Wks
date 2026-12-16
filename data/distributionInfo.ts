@@ -65,7 +65,7 @@ export const LICENSE_SUMMARIES: LicenseSummary[] = [
       'Licenza permissiva compatibile con AGPL-3.0. Richiede il mantenimento degli avvisi di copyright e licenza nelle distribuzioni.',
     scopeEn:
       'Permissive license compatible with AGPL-3.0. Requires preserving copyright and permission notices in distributions.',
-    packages: ['react 19.2.4', 'react-dom 19.2.4', 'vite 6.2.0', '@vitejs/plugin-react 5.0.0', 'Tailwind CSS', 'FastAPI', 'mcp SDK', 'Ollama'],
+    packages: ['react 19.3.1', 'react-dom 19.3.1', 'vite 6.2.0', '@vitejs/plugin-react 5.0.0', 'Tailwind CSS 4.3.5', 'FastAPI', 'mcp SDK', 'Ollama'],
     officialUrl: 'https://opensource.org/licenses/MIT',
   },
   {
@@ -75,7 +75,7 @@ export const LICENSE_SUMMARIES: LicenseSummary[] = [
       'Licenza permissiva con concessione esplicita di brevetto, pienamente compatibile con GPLv3 e AGPLv3.',
     scopeEn:
       'Permissive license with explicit patent grant, fully compatible with GPLv3 and AGPLv3.',
-    packages: ['@google/genai 1.40.0', 'typescript 5.8.2', 'Streamlit'],
+    packages: ['@google/genai 1.52.0', 'typescript 5.8.2', 'Streamlit'],
     officialUrl: 'https://www.apache.org/licenses/LICENSE-2.0',
   },
   {
@@ -85,7 +85,7 @@ export const LICENSE_SUMMARIES: LicenseSummary[] = [
       'Licenza permissiva equivalente a MIT semplificata, compatibile con AGPL-3.0.',
     scopeEn:
       'Permissive license functionally equivalent to simplified MIT, compatible with AGPL-3.0.',
-    packages: ['d3 7.9.0', 'lucide-react 0.563.0'],
+    packages: ['d3 7.9.2', 'lucide-react 1.92.0'],
     officialUrl: 'https://opensource.org/licenses/ISC',
   },
   {
@@ -104,7 +104,7 @@ export const LIBRARIES_AND_SCRIPTS: LibraryScriptItem[] = [
   {
     id: 'react',
     name: 'React & ReactDOM',
-    pathOrVersion: '^19.2.4',
+    pathOrVersion: '^19.3.1',
     category: 'frontend',
     runtime: 'Browser ESM / Vite',
     license: 'MIT',
@@ -115,7 +115,7 @@ export const LIBRARIES_AND_SCRIPTS: LibraryScriptItem[] = [
   {
     id: 'd3',
     name: 'D3.js (d3)',
-    pathOrVersion: '^7.9.0',
+    pathOrVersion: '^7.9.2',
     category: 'visualization',
     runtime: 'Browser SVG / Geo',
     license: 'ISC',
@@ -126,7 +126,7 @@ export const LIBRARIES_AND_SCRIPTS: LibraryScriptItem[] = [
   {
     id: 'genai',
     name: '@google/genai',
-    pathOrVersion: '^1.40.0',
+    pathOrVersion: '^1.52.0',
     category: 'ai',
     runtime: 'TypeScript SDK',
     license: 'Apache-2.0',
@@ -137,7 +137,7 @@ export const LIBRARIES_AND_SCRIPTS: LibraryScriptItem[] = [
   {
     id: 'lucide',
     name: 'Lucide React',
-    pathOrVersion: '^0.563.0',
+    pathOrVersion: '^1.92.0',
     category: 'frontend',
     runtime: 'SVG Icons',
     license: 'ISC',

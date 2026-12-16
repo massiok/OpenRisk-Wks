@@ -1,14 +1,35 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { IntelligenceResponse } from "../types";
 
 // Always use process.env.API_KEY directly as per guidelines
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
+function validateBriefingPayload(raw: unknown): IntelligenceResponse {
+  if (!raw || typeof raw !== "object") {
+    throw new Error("Invalid briefing structure");
+  }
+  const obj = raw as Record<string, unknown>;
+  const threats = Array.isArray(obj.keyThreats)
+    ? obj.keyThreats.filter((item): item is string => typeof item === "string").slice(0, 5)
+    : [];
+
+  return {
+    summary: typeof obj.summary === "string" ? obj.summary : "",
+    politicalStability: typeof obj.politicalStability === "string" ? obj.politicalStability : "",
+    conflictPotential: typeof obj.conflictPotential === "string" ? obj.conflictPotential : "",
+    economicRisk: typeof obj.economicRisk === "string" ? obj.economicRisk : "",
+    keyThreats: threats,
+  };
+}
+
 export const getCountryBriefing = async (countryName: string): Promise<IntelligenceResponse> => {
   const proxyBase = import.meta.env.VITE_BRIEFING_PROXY_URL?.trim();
   if (proxyBase) {
-    const res = await fetch(`${proxyBase.replace(/\/$/, '')}/api/briefing`, {
+    const parsedUrl = new URL(proxyBase);
+    if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+      throw new Error("Invalid proxy protocol");
+    }
+    const res = await fetch(`${parsedUrl.origin}${parsedUrl.pathname.replace(/\/$/, '')}/api/briefing`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ country_name: countryName }),
@@ -16,7 +37,7 @@ export const getCountryBriefing = async (countryName: string): Promise<Intellige
     if (!res.ok) {
       throw new Error(`Briefing proxy error (${res.status})`);
     }
-    return (await res.json()) as IntelligenceResponse;
+    return validateBriefingPayload(await res.json());
   }
 
   const prompt = `Provide a high-level geopolitical intelligence briefing for ${countryName}. 
@@ -48,9 +69,8 @@ export const getCountryBriefing = async (countryName: string): Promise<Intellige
   });
 
   try {
-    // response.text is a getter, do not use text()
     const text = response.text || "{}";
-    return JSON.parse(text.trim()) as IntelligenceResponse;
+    return validateBriefingPayload(JSON.parse(text.trim()));
   } catch (error) {
     console.error("Failed to parse Gemini response", error);
     throw new Error("Intelligence parsing failed");

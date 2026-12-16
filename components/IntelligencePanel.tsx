@@ -31,6 +31,7 @@ const IntelligencePanel: React.FC<IntelligencePanelProps> = ({
   currentRisk
 }) => {
   const [logs, setLogs] = useState<string[]>([]);
+  const [flagLoadFailed, setFlagLoadFailed] = useState(false);
   const prevLevelRef = useRef<RiskLevel | null>(null);
 
   useEffect(() => {
@@ -57,8 +58,13 @@ const IntelligencePanel: React.FC<IntelligencePanelProps> = ({
     return () => clearInterval(interval);
   }, [countryId]);
 
-  const flagCode = ALPHA3_TO_ALPHA2[countryId] || countryId?.toLowerCase().slice(0, 2);
-  const flagUrl = flagCode && countryId ? `https://flagcdn.com/h80/${flagCode}.png` : null;
+  useEffect(() => {
+    setFlagLoadFailed(false);
+  }, [countryId]);
+
+  const rawFlagCode = (ALPHA3_TO_ALPHA2[countryId] || countryId?.toLowerCase().slice(0, 2) || '').trim();
+  const isValidFlagCode = /^[a-z]{2}$/.test(rawFlagCode);
+  const flagUrl = isValidFlagCode && countryId && !flagLoadFailed ? `https://flagcdn.com/h80/${rawFlagCode}.png` : null;
 
   return (
     <div className="h-full w-full bg-slate-900 flex flex-col shadow-2xl overflow-hidden relative">
@@ -86,6 +92,8 @@ const IntelligencePanel: React.FC<IntelligencePanelProps> = ({
                 <img 
                   src={flagUrl} 
                   alt={`${countryName} flag`}
+                  referrerPolicy="no-referrer"
+                  onError={() => setFlagLoadFailed(true)}
                   className="h-10 w-auto rounded-sm grayscale-[0.3] hover:grayscale-0 transition-all duration-700"
                 />
               </div>

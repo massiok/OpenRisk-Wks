@@ -9,15 +9,15 @@ In accordance with Section 13 of the GNU Affero General Public License v3.0, any
 
 | Package / Asset | Version / Source | License | Role in OpenRisk - Wks |
 | --- | --- | --- | --- |
-| `react` & `react-dom` | `^19.2.4` | MIT | Component UI runtime & DOM reconciliation |
-| `@google/genai` | `^1.40.0` | Apache-2.0 | Structured JSON intelligence briefings via Gemini |
-| `d3` | `^7.9.0` | ISC | GeoMercator map projection, zoom, pan, and SVG paths |
-| `lucide-react` | `^0.563.0` | ISC | UI vector iconography |
+| `react` & `react-dom` | `^19.3.1` | MIT | Component UI runtime & DOM reconciliation |
+| `@google/genai` | `^1.52.0` | Apache-2.0 | Structured JSON intelligence briefings via Gemini |
+| `d3` | `^7.9.2` | ISC | GeoMercator map projection, zoom, pan, and SVG paths |
+| `lucide-react` | `^1.92.0` | ISC | UI vector iconography |
 | `vite` | `^6.2.0` | MIT | Frontend bundler and local dev server |
 | `@vitejs/plugin-react` | `^5.0.0` | MIT | React Fast Refresh and JSX transform |
 | `typescript` | `~5.8.2` | Apache-2.0 | Static type checking |
-| `@types/node` | `^22.14.0` | MIT | Node.js type definitions for Vite config |
-| Tailwind CSS | CDN / v3+ | MIT | Utility-first styling |
+| `@types/node` & `@types/d3` | `^22.14.0` / `^7.4.3` | MIT | Node.js & D3 TypeScript definitions |
+| `tailwindcss` & `@tailwindcss/vite` | `^4.3.5` | MIT | Local compiled utility-first CSS |
 | World GeoJSON | `holtzy/D3-graph-gallery` | Public Domain | Country polygon boundaries |
 | FlagCDN | `flagcdn.com` | Public Domain | Territory flag thumbnails |
 | Plus Jakarta Sans & JetBrains Mono | Google Fonts | SIL OFL 1.1 | UI display/body and tabular monospace typography |
